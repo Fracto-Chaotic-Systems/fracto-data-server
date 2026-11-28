@@ -2,18 +2,18 @@
   "format": "fracto.component-construction-variant",
   "format_version": 1,
   "variant_key": "ladybug-zoomies",
-  "variant_revision": 7,
+  "variant_revision": 9,
   "name": "Ladybug zoomies",
   "description_document": "README.md",
   "base": {
     "component_id": "0bb37175-0459-49bf-b5fc-f918bf090563",
     "blueprint_key": "grass-strip",
-    "blueprint_revision": 7,
+    "blueprint_revision": 9,
     "description_document": "../../grass-strip.md",
     "parameters_document": "../../grass-strip.construction.json",
-    "scene_revision": 17,
+    "scene_revision": 20,
     "scene_snapshot": "../../grass-strip.component.json",
-    "canonical_scene_sha256": "e734fc425c2d1b8438510e10783af8b37c766c2e8fa49712f83aaa451d83bb5d"
+    "canonical_scene_sha256": "8d170eb9fd04e86dec67eeb40662b38be30193b4c334453bf537162463aa76d0"
   },
   "overrides": [
     {

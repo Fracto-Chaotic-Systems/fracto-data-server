@@ -2,7 +2,7 @@
   "format": "fracto.component-construction",
   "format_version": 1,
   "blueprint_key": "torch-wall",
-  "blueprint_revision": 4,
+  "blueprint_revision": 6,
   "description_document": "torch-wall.md",
   "status": "component_associated_description",
   "authoring_mode": "collaborative",
@@ -21,8 +21,8 @@
     "logical_ground_y_m": 0
   },
   "material_roles": {
-    "pillar": { "id": "stone-pillar", "revision": "39af194846964d3e2ec0def4f0b22a8461ed95f96a58f4ded303c1709ed9b489" },
-    "lintel": { "id": "stone-lintel", "revision": "23ed2278e4609c266d9b277e75abcaa9c00b4fa7215707587382d263986ede49" },
+    "pillar": { "id": "stone-pillar", "revision": "555bd5e2e77fc8b4683bf0492b56309cafc65c91e63b47f867a75f9e3a62b6d3" },
+    "lintel": { "id": "stone-lintel", "revision": "2bd896d3891c7266a24c6e8a1974db3c45de4a7053acb56b5b3c1d51bd313ec5" },
     "wall_block_large": { "id": "stone-wall-block-large", "revision": "43db3056b1754e50e4d498087b7e8792635de43b56926a88d6a8552f7d9e7557", "length_m": 1.8119 },
     "wall_block_medium": { "id": "stone-wall-block-medium", "revision": "b645d312cc05f7363aad1e3d8f2f14c119941234f54a37ad696bac56f666e347", "length_m": 1.2095 },
     "wall_block_small": { "id": "stone-wall-block-small", "revision": "9f82dbdd15bdc7fd9d0e965d0c9093ccd1f5b8efe4d8bb2839ac840b4f21855d", "length_m": 0.7497 },

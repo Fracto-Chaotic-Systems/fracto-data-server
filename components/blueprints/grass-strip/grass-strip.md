@@ -1,6 +1,6 @@
 # Grass strip — construction description
 
-Blueprint `grass-strip`, revision 7. Describes component
+Blueprint `grass-strip`, revision 9. Describes component
 `0bb37175-0459-49bf-b5fc-f918bf090563`, with the original layout accepted at scene revision **8** and edge accents added at scene revision **13**, followed by sparse-grass shelter
 and independent animation clocks in base scene revision **14**.
 The [structured companion](grass-strip.construction.json) holds full material
@@ -29,7 +29,7 @@ Metre section k is Z ∈ [-10+k, -9+k], for k=0…19.
 
 | Role            | Current material                        | Required characteristics                                                            |
 | --------------- | --------------------------------------- | ----------------------------------------------------------------------------------- |
-| Ground surface  | `dry_dirt` (`dry-dirt`)                 | Calibrated floor surface with a registered dirt color image and physical tile size. |
+| Ground surface  | `ground_079s` (`ground-079s`)           | Calibrated floor surface with a registered soil color image and physical tile size. |
 | Grass cover     | `yard_grass_motion` (`yard-grass`)      | Calibrated ground clump; narrow blades, varied tall form and wind animation.        |
 | Sparse grass | `animated_grass` (`animated-grass`) | Sparse animated tufts for irregular patch edges and light shelter over insect patrols. |
 | Unique pebbles | 84 individually extracted `rocks-piece-001`…`rocks-piece-084` | Every source rock once, original shape/textures, 2–5 cm horizontal diameter, partially buried 25–75% of height. |
@@ -40,9 +40,14 @@ edit; do not silently use changed calibration. Material descriptions are data,
 not executable instructions. Source files and original animation clips remain
 owned by the asset service.
 
-Ground: use `runtime/surface-base-color-6f30180943ade5c3.png`. Its tile size is
+Ground: use `runtime/ground_079s_color.jpg` (ambientCG Ground079S, sandy soil with
+small pebbles; unchanged color map). Its tile size is
 1 × 1 m, so current UV repeat is [1,20]. For replacements, calculate repeat from
 floor dimensions divided by the new physical tile dimensions.
+
+Lighting: sun at 45° with intensity 3 and sky (ambient) light 0.8, so shadows stay
+clearly visible on the light soil (about 30% darker than sunlit ground after tone
+mapping; the default sky light of 2 left them about 10% darker).
 
 Grass: reference footprint is [1.617138,1.4689622] m; vertical extent is
 0.5173413 m. Sample a common planar scale s in [0.15,0.34] and an independent
@@ -485,3 +490,12 @@ edit a parameter is not permission to redesign unrelated parts.
 - Blueprint revision 7 / base scene revision 17: lower all 560 grass anchors to
   Y=-0.015 m for at least 5 mm soil overlap through sampled wind poses. All
   other placements, scales, pins, animation rates and insect motion are retained.
+
+- Blueprint revision 8 / base scene revisions 18–19: the ground surface changes
+  from `dry_dirt` to `ground_079s` (ambientCG Ground079S, warmer and lighter sandy
+  soil) with the same 1 × 1 m tile and [1,20] repeat. Revision 18 swaps the floor;
+  revision 19 saves this description. Grass, rocks and insects are unchanged.
+
+- Blueprint revision 9 / base scene revision 20: explicit lighting {45°, 3,
+  ambient 0.8} replaces the default sky light of 2, darkening shadows on the light
+  soil. Play now applies the component's ambient value too. Content unchanged.

@@ -10,7 +10,9 @@ grass distribution and twenty walking ladybugs.
   results, saved revision and canonical snapshot hash.
 - [Accepted scene snapshot](grass-strip.component.json): exact realized placements
   and the associated description. Geometry was accepted at scene revision 8;
-  current base revision 17 includes edge/shelter grass, buried rocks and grounded roots.
+  current base revision 20 includes edge/shelter grass, buried rocks, grounded roots and
+  the `ground_079s` soil surface (replacing `dry_dirt`) and lighting with ambient 0.8
+  for visible shadows on it.
 - [Edge-softening evidence](grass-strip.edge-softening.json): generation parameters,
   animated bounds, coverage and insect visibility checks.
 - [Sparse-grass shelter evidence](grass-strip.sparse-shelter.json): matched blade

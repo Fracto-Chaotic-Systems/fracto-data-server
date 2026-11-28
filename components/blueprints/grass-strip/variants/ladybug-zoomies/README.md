@@ -5,8 +5,8 @@ Variant `ladybug-zoomies`, revision **7**.
 ## Base
 
 Inherit all properties of the [grass strip](../../grass-strip.md), blueprint
-revision **7**, component `0bb37175-0459-49bf-b5fc-f918bf090563`, saved scene
-revision **17**. The [delta record](ladybug-zoomies.variant.json) pins the
+revision **9**, component `0bb37175-0459-49bf-b5fc-f918bf090563`, saved scene
+revision **20**. The [delta record](ladybug-zoomies.variant.json) pins the
 base scene hash and contains only the three overrides below.
 
 ## Changes
@@ -78,6 +78,12 @@ placements and rock settings remain unchanged by this variant.
 Revision 7 adds the `motion.algorithm` replacement above, retaining both 8× rate
 changes and the same scene-17 base. Streaming uses the full sideways motion
 envelope so an insect can change heading near a section boundary without vanishing.
+
+Revision 8 rebases the same three overrides onto base scene 19 / blueprint 8, whose
+only change is the `ground_079s` soil surface in place of `dry_dirt`.
+
+Revision 9 rebases them onto base scene 20 / blueprint 9 (sky light 0.8 for darker
+shadows on that soil).
 
 Live revision-7 verification sampled all 20 insects over 120 seconds at 0.1-second
 steps against the published scene-17 material calibration. Every bug used at

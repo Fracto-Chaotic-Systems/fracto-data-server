@@ -1,6 +1,6 @@
 # Component: torch_wall
 
-Blueprint key `torch-wall`, revision 4. Component name `torch_wall`, folder
+Blueprint key `torch-wall`, revision 6. Component name `torch_wall`, folder
 `interiors`. Units meters, right-handed, Y up. The wall face is the plane z = 0;
 the viewer stands on the +z side, so the viewer's left is −x.
 
@@ -20,9 +20,9 @@ Adjustable defaults: wall width and height, block pattern, bow size, torch count
 
 ## Material roles
 
-- **pillar** — `stone-pillar` (pale limestone, about 1.0 × 2.5 × 0.8 m, slightly
+- **pillar** — `stone-pillar` (granite, ambientCG Granite003A scan, about 1.0 × 2.5 × 0.8 m, slightly
   tapered). Two, one each side of the opening, projecting in front of the wall face.
-- **lintel** — `stone-lintel` (pale limestone, about 5.2 × 0.55 × 0.95 m). Rests on the
+- **lintel** — `stone-lintel` (granite, ambientCG Granite003A scan, about 5.2 × 0.55 × 0.95 m). Rests on the
   pillars and projects further than they do.
 - **wall blocks** — `stone-wall-block-large/-medium/-small` (weathered granite,
   1.8/1.2/0.75 × 0.7 × 0.6 m). Stacked in 0.706 m courses behind the frame.
@@ -85,6 +85,12 @@ Change parameters in `torch-wall.construction.json` and re-run
 keep their IDs. Read the saved revision and save with `expected_revision`.
 
 ## Decision log
+
+- Rev 6: the Granite003A frame brightened about 25% (perceived) because in the interior
+  lighting it matched the wall; measured frame 66-85 vs wall 33-66 (0-255).
+
+- Rev 5: pillar and lintel textured with the authentic ambientCG Granite003A scan
+  (replacing the generated limestone); pins updated.
 
 - Rev 4: interior lighting (sun 0.4, ambient 0.3) so the torch shadows are strong;
   fire shadow bias raised to remove square artifacts on the uneven stone.

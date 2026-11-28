@@ -2,16 +2,16 @@
   "format": "fracto.component-construction",
   "format_version": 1,
   "blueprint_key": "grass-strip",
-  "blueprint_revision": 7,
+  "blueprint_revision": 9,
   "description_document": "grass-strip.md",
   "status": "component_associated_description",
   "authoring_mode": "collaborative",
   "description": "Grass with sparse insect shelter and 84 unique larger, partially buried rocks, concentrated in central grass gaps.",
   "realization": {
     "component_id": "0bb37175-0459-49bf-b5fc-f918bf090563",
-    "observed_saved_revision": 17,
+    "observed_saved_revision": 20,
     "snapshot": "grass-strip.component.json",
-    "canonical_scene_sha256": "e734fc425c2d1b8438510e10783af8b37c766c2e8fa49712f83aaa451d83bb5d",
+    "canonical_scene_sha256": "8d170eb9fd04e86dec67eeb40662b38be30193b4c334453bf537162463aa76d0",
     "role_groups": {
       "grass_cover": "4e31f7e0-3eda-4344-9966-7e79da33273b",
       "walking_insects": "854b759b-83ed-42fc-929a-5b460126651e",
@@ -32,16 +32,16 @@
     "ground_surface": {
       "purpose": "Textured dirt beneath vegetation and openings",
       "reference": {
-        "id": "dry-dirt",
-        "revision": "a563a5d353eb706879d6eed7dd1600e45a16276cd2c9b41610af6db2e0c326e5"
+        "id": "ground-079s",
+        "revision": "02a80ab83e51b954aeea7cc4cdb4ce1b6d20509bde0a31539d415f3c100c63f2"
       },
-      "display_name": "dry_dirt",
+      "display_name": "ground_079s",
       "requires": {
         "kind": "surface",
         "placement": "floor",
         "calibrated_texture_size_m": true
       },
-      "reference_color_resource": "runtime/surface-base-color-6f30180943ade5c3.png",
+      "reference_color_resource": "runtime/ground_079s_color.jpg",
       "reference_tile_size_m": [1, 1],
       "reference_texture_repeat": [1, 20],
       "replacement_rule": "Select a registered color image and derive repeats from floor size divided by calibrated physical tile size."
