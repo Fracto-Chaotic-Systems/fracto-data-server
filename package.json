@@ -8,6 +8,7 @@
     "prestart": "npm run start:check",
     "start": "nodemon --exec \"node --max-old-space-size=16384 index.js\"",
     "test": "node --test",
+    "test:table-transfer": "node --test tests/table_transfer.test.js tests/table_transfer_schema.test.js tests/table_transfer_adapters.test.js tests/database_sync.test.js tests/database_sync_values.test.js",
     "start:check": "node scripts/check_startup_configuration.js",
     "test:startup": "node --test tests/startup_configuration.test.js",
     "test:environment": "node --test tests/environment_asset_database.test.js tests/environment_registry.test.js"

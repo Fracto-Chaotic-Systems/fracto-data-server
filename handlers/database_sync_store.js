@@ -1,4 +1,5 @@
-import { createHash } from "node:crypto";
+import { digest, snapshot_digest, sync_error } from "./database_snapshot.js";
+export { digest, snapshot_digest, sync_error } from "./database_snapshot.js";
 import { readFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { canonical_migration_history } from "@fracto/sdk/utils/MigrationChecksums.js";
@@ -27,10 +28,6 @@ export const EXCLUDED_TABLES = [
 ];
 export const MAX_BYTES = 512 * 1024 * 1024;
 export const MAX_SNAPSHOT_BYTES = 480 * 1024 * 1024;
-export const sync_error = (code, status = 409) =>
-  Object.assign(new Error(code), { code, status });
-export const digest = (value) =>
-  createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const qi = (name) => {
   if (!/^[a-zA-Z0-9_]+$/.test(name)) throw sync_error("unsupported_identifier");
   return `\`${name}\``;
@@ -52,25 +49,6 @@ const row_key = (table, row) =>
     ),
   );
 
-export const snapshot_digest = (snapshot) => {
-  const hash = createHash("sha256");
-  const append = (value) => {
-    hash.update(String(Buffer.byteLength(value)) + ":");
-    hash.update(value);
-  };
-  append(JSON.stringify(snapshot.manifest));
-  for (const table of snapshot.manifest.tables) {
-    append(table.name);
-    // Hash rows incrementally instead of serializing an escaped copy of the
-    // entire database into one giant JavaScript string.
-    const rows = snapshot.tables[table.name]
-      .map((row) => JSON.stringify(row))
-      .sort();
-    append(String(rows.length));
-    for (const row of rows) append(row);
-  }
-  return hash.digest("hex");
-};
 const row_bytes = (rows) =>
   rows.reduce((n, row) => n + Buffer.byteLength(JSON.stringify(row)) + 1, 2);
 const assert_snapshot_budget = (snapshot) => {

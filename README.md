@@ -404,6 +404,13 @@ internal-service-authenticated `/internal/table-transfer` data routes:
   a reviewed preview. `expected` is returned by preview; `replace_changed` is
   required only when existing IDs differ. Destination edits invalidate previews.
 
+Exports now use bundle version 2: an engine-neutral logical schema and typed
+values, with no native DDL. MySQL and MariaDB adapters are automatically selected
+from the connected server's identity. Version 1 exports remain importable; older
+servers cannot read version 2, so update destinations before exchanging new
+exports. See [the adapter contract](handlers/table_transfer/README.md) for the
+backend/session interface, typed-value representation and future engine support.
+
 Bundle rows retain their primary IDs, including composite keys. New IDs insert;
 matching unchanged IDs are skipped; changed IDs require an explicit choice to
 replace them with the authored version. Destination-only IDs are preserved.
@@ -414,7 +421,7 @@ SQL foreign-key connected tables are inseparable. Explicit application groups
 also include lore categories/content, component documents/history, environment
 assets/model folders, logistic span catalogs/review samples, and orbital data
 with its content-addressed ray-cache chunks. Extend these relationships in
-`handlers/table_transfer.js` when new application links are added. User identity,
+`handlers/table_transfer/model.js` when new application links are added. User identity,
 login/bootstrap state, migration history, and the existing sync-excluded tables
 are unavailable for release export. Asset binaries are distributed separately.
 
@@ -438,4 +445,9 @@ conflicts still stop the import. Raw DDL formatting, table order and table defau
 collations do not block otherwise compatible data. Peer synchronization keeps
 its existing strict schema comparison. Run validation with
 `node --test tests/table_transfer.test.js`; set `FRACTO_DB_INTEGRATION=1` to include
-the isolated MySQL test schema, which is removed afterwards.
+the isolated MySQL test schema, which is removed afterwards. Adapter tests are in
+`tests/table_transfer_adapters.test.js`. To include real bidirectional engine
+tests, also set `FRACTO_TRANSFER_MARIADB_PORT` to an isolated MariaDB test server's
+loopback port; its test-only root password comes from
+`FRACTO_TRANSFER_MARIADB_PASSWORD` (default `fracto_adapter_fixture`). No production
+credentials or data belong in that fixture. Both temporary schemas are removed.

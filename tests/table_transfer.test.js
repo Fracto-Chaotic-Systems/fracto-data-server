@@ -57,7 +57,8 @@ test("HTTP import requires a current preview and explicit changed-ID choice; val
   const app = express();
   app.use(create_table_transfer_router({ catalog: async () => [{ name: "example", tables: ["example"] }], open_session: async () => ({
     manifest, snapshot: current,
-    prepare: async (_s, dry) => { if (complex) throw Object.assign(new Error(), { code: "ER_DUP_ENTRY" }); assert.equal(typeof dry, "boolean"); },
+    import_bundle: (bundle) => validate_bundle(bundle, manifest), warnings_for: () => [],
+    prepare: async (_s, dry) => { if (complex) throw Object.assign(new Error(), { code: "transfer_complex_merge_required", status: 409 }); assert.equal(typeof dry, "boolean"); },
     commit: async () => { committed++; }, close: async () => { closed++; },
   }) }));
   const server = app.listen(0, "127.0.0.1"); await once(server, "listening");
