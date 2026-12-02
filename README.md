@@ -430,6 +430,12 @@ the same thing, so review that warning before choosing replacement.
 Bundles are limited to 32 MiB. Export smaller independent groups when possible;
 oversized connected groups need a separate streaming transfer workflow. Checksums
 detect accidental modification; they are not signatures or proof of authorship.
-Schemas and migration histories must match. Run validation with
+Migration histories and logical table data contracts must match. File imports
+support MySQL/MariaDB integer-width and timestamp metadata differences, plus
+MariaDB's validated LONGTEXT JSON alias. Destination collations and CHECK rules
+remain authoritative; collation differences are shown in preview and unique-key
+conflicts still stop the import. Raw DDL formatting, table order and table default
+collations do not block otherwise compatible data. Peer synchronization keeps
+its existing strict schema comparison. Run validation with
 `node --test tests/table_transfer.test.js`; set `FRACTO_DB_INTEGRATION=1` to include
 the isolated MySQL test schema, which is removed afterwards.

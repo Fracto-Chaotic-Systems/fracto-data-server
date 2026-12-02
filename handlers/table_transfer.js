@@ -1,5 +1,6 @@
 import express from "express";
-import { DatabaseSyncSession, open_sync_database, read_manifest, assert_compatible, digest, snapshot_digest, sync_error } from "./database_sync_store.js";
+import { DatabaseSyncSession, open_sync_database, read_manifest, digest, snapshot_digest, sync_error } from "./database_sync_store.js";
+import { assert_transfer_compatible, transfer_schema_warnings } from "./table_transfer_schema.js";
 
 export const TRANSFER_LIMIT = 32 * 1024 * 1024;
 // Application relationships that are not represented by SQL foreign keys.
@@ -54,7 +55,7 @@ export function validate_bundle(bundle, manifest) {
   if (bundle?.format !== "fracto-table-bundle" || bundle.version !== 1 || !bundle.snapshot?.manifest || !bundle.snapshot.tables)
     throw sync_error("invalid_transfer_bundle", 400);
   const incoming = bundle.snapshot;
-  assert_compatible(manifest, incoming.manifest);
+  assert_transfer_compatible(manifest, incoming.manifest);
   if (Object.keys(incoming.tables).sort().join() !== manifest.tables.map((t) => t.name).sort().join())
     throw sync_error("invalid_transfer_bundle", 400);
   for (const table of manifest.tables) {
@@ -144,6 +145,7 @@ export function create_table_transfer_router({
     const names = bundle?.snapshot?.manifest?.tables?.map((t) => t.name);
     const session = await open(names);
     const incoming = validate_bundle(bundle, session.manifest);
+    const warnings = transfer_schema_warnings(session.manifest, incoming.manifest);
     const plan = plan_import(session.snapshot, incoming);
     validate_application_links(plan.snapshot);
     const token = digest([snapshot_digest(session.snapshot), bundle.sha256]);
@@ -153,7 +155,7 @@ export function create_table_transfer_router({
     // Preview validates in temporary tables without changing destination rows.
     await session.prepare(plan.snapshot, !apply);
     if (apply) await session.commit();
-    res.json({ expected: token, summary: plan.summary, conflicts: plan.conflicts, conflict_count: plan.conflict_count, applied: apply });
+    res.json({ expected: token, summary: plan.summary, conflicts: plan.conflicts, conflict_count: plan.conflict_count, warnings, applied: apply });
   }));
   router.use((error, _req, res, _next) => res.status(error.status || 400).json({ error: error.type === "entity.too.large" ? "transfer_bundle_too_large" : "invalid_transfer_bundle" }));
   return router;

@@ -13,6 +13,15 @@ This directory contains the HTTP handlers and calculation helpers used by the Fr
 
 ## Files
 
+- `table_transfer.js` owns file-bundle export, preview and atomic import.
+  `table_transfer_schema.js` compares data contracts across MySQL/MariaDB:
+  integer display widths, timestamp metadata, and validated MariaDB JSON aliases
+  are normalized. Table listing order and DDL presentation/storage options are
+  not data contracts. Columns/order, logical types, nullability, defaults, primary
+  and unique keys, and foreign keys must match; generated expressions remain
+  strict. Text collations may differ within the same character set, with preview
+  warnings and destination-native uniqueness validation. Source DDL is never run.
+
 - `orbital_data_contract.js`, `orbital_data_jobs.js`, `orbital_data_store.js`,
   `orbital_data_database.js`, and `orbital_data_routes.js` implement durable bounded orbital discovery,
   transactional progression/ratio storage, cancellation, and joined retrieval.

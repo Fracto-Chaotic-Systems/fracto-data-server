@@ -1,0 +1,1098 @@
+{
+  "mysql": {
+    "version": 4,
+    "migrations": [],
+    "tables": [
+      {
+        "name": "assets",
+        "ddl": "CREATE TABLE `assets` (\n  `id` int NOT NULL AUTO_INCREMENT,\n  `asset_id` varchar(45) NOT NULL,\n  `width` int NOT NULL,\n  `height` int NOT NULL,\n  `focal_point_x` double NOT NULL,\n  `focal_point_y` double NOT NULL,\n  `scope` double NOT NULL,\n  `filename` varchar(45) NOT NULL,\n  `public_url` varchar(255) NOT NULL,\n  `asset_type` varchar(45) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `asset_id_UNIQUE` (`asset_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+        "columns": [
+          {
+            "Field": "id",
+            "Type": "int",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": "auto_increment"
+          },
+          {
+            "Field": "asset_id",
+            "Type": "varchar(45)",
+            "Collation": "utf8mb4_0900_ai_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "width",
+            "Type": "int",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "height",
+            "Type": "int",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "focal_point_x",
+            "Type": "double",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "focal_point_y",
+            "Type": "double",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "scope",
+            "Type": "double",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "filename",
+            "Type": "varchar(45)",
+            "Collation": "utf8mb4_0900_ai_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "public_url",
+            "Type": "varchar(255)",
+            "Collation": "utf8mb4_0900_ai_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "asset_type",
+            "Type": "varchar(45)",
+            "Collation": "utf8mb4_0900_ai_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          }
+        ],
+        "unique": [
+          {
+            "name": "asset_id_UNIQUE",
+            "columns": [
+              {
+                "name": "asset_id",
+                "prefix": null,
+                "order": 1
+              }
+            ]
+          },
+          {
+            "name": "PRIMARY",
+            "columns": [
+              {
+                "name": "id",
+                "prefix": null,
+                "order": 1
+              }
+            ]
+          }
+        ],
+        "primary": [
+          "id"
+        ],
+        "foreign": []
+      },
+      {
+        "name": "component_document_history",
+        "ddl": "CREATE TABLE `component_document_history` (\n  `history_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `document_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `revision` int unsigned NOT NULL,\n  `recorded_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `action` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `description` varchar(1000) COLLATE utf8mb4_bin NOT NULL,\n  PRIMARY KEY (`history_id`),\n  KEY `component_document_history_document` (`document_id`,`history_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+        "columns": [
+          {
+            "Field": "history_id",
+            "Type": "bigint unsigned",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": "auto_increment"
+          },
+          {
+            "Field": "document_id",
+            "Type": "char(36)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "revision",
+            "Type": "int unsigned",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "recorded_at",
+            "Type": "timestamp",
+            "Collation": null,
+            "Null": "NO",
+            "Default": "CURRENT_TIMESTAMP",
+            "Extra": "DEFAULT_GENERATED"
+          },
+          {
+            "Field": "action",
+            "Type": "varchar(32)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "description",
+            "Type": "varchar(1000)",
+            "Collation": "utf8mb4_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          }
+        ],
+        "unique": [
+          {
+            "name": "PRIMARY",
+            "columns": [
+              {
+                "name": "history_id",
+                "prefix": null,
+                "order": 1
+              }
+            ]
+          }
+        ],
+        "primary": [
+          "history_id"
+        ],
+        "foreign": []
+      },
+      {
+        "name": "component_documents",
+        "ddl": "CREATE TABLE `component_documents` (\n  `document_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `name` varchar(120) COLLATE utf8mb4_bin NOT NULL,\n  `folder_path` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '',\n  `schema_version` int unsigned NOT NULL,\n  `revision` int unsigned NOT NULL,\n  `document_json` json NOT NULL,\n  PRIMARY KEY (`document_id`),\n  KEY `component_documents_folder_path` (`folder_path`(191))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+        "columns": [
+          {
+            "Field": "document_id",
+            "Type": "char(36)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "name",
+            "Type": "varchar(120)",
+            "Collation": "utf8mb4_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "folder_path",
+            "Type": "varchar(512)",
+            "Collation": "utf8mb4_bin",
+            "Null": "NO",
+            "Default": "",
+            "Extra": ""
+          },
+          {
+            "Field": "schema_version",
+            "Type": "int unsigned",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "revision",
+            "Type": "int unsigned",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "document_json",
+            "Type": "json",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          }
+        ],
+        "unique": [
+          {
+            "name": "PRIMARY",
+            "columns": [
+              {
+                "name": "document_id",
+                "prefix": null,
+                "order": 1
+              }
+            ]
+          }
+        ],
+        "primary": [
+          "document_id"
+        ],
+        "foreign": []
+      },
+      {
+        "name": "environment_assets",
+        "ddl": "CREATE TABLE `environment_assets` (\n  `asset_id` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `version` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `category` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `model_category` varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'material',\n  `folder_path` varchar(512) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',\n  `description` text COLLATE utf8mb4_unicode_ci,\n  `parent_id` varchar(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,\n  `record_path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `model_path` text COLLATE utf8mb4_unicode_ci,\n  `model_format` varchar(16) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `attribution_status` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `creator_name` text COLLATE utf8mb4_unicode_ci,\n  `creator_profile_url` text COLLATE utf8mb4_unicode_ci,\n  `source_url` text COLLATE utf8mb4_unicode_ci,\n  `license_name` text COLLATE utf8mb4_unicode_ci,\n  `license_file` text COLLATE utf8mb4_unicode_ci,\n  `credit_text` text COLLATE utf8mb4_unicode_ci,\n  `modification_conditions` text COLLATE utf8mb4_unicode_ci,\n  `redistribution_conditions` text COLLATE utf8mb4_unicode_ci,\n  `notes` text COLLATE utf8mb4_unicode_ci,\n  `sources` json NOT NULL,\n  `modification_history` json NOT NULL,\n  `revision` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),\n  `updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),\n  `archived` tinyint(1) NOT NULL DEFAULT '0',\n  PRIMARY KEY (`asset_id`),\n  KEY `environment_assets_category` (`category`),\n  KEY `environment_assets_attribution` (`attribution_status`),\n  KEY `environment_assets_parent` (`parent_id`),\n  KEY `environment_assets_model_category_id` (`model_category`,`asset_id`),\n  KEY `environment_assets_folder_path` (`model_category`,`folder_path`(191)),\n  KEY `environment_assets_active_category` (`archived`,`model_category`,`asset_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+        "columns": [
+          {
+            "Field": "asset_id",
+            "Type": "varchar(64)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "name",
+            "Type": "varchar(255)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "version",
+            "Type": "varchar(64)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "category",
+            "Type": "varchar(64)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "model_category",
+            "Type": "varchar(16)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": "material",
+            "Extra": ""
+          },
+          {
+            "Field": "folder_path",
+            "Type": "varchar(512)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": "",
+            "Extra": ""
+          },
+          {
+            "Field": "description",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "parent_id",
+            "Type": "varchar(64)",
+            "Collation": "ascii_bin",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "record_path",
+            "Type": "varchar(255)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "model_path",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "model_format",
+            "Type": "varchar(16)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "attribution_status",
+            "Type": "varchar(64)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "creator_name",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "creator_profile_url",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "source_url",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "license_name",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "license_file",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "credit_text",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "modification_conditions",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "redistribution_conditions",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "notes",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "sources",
+            "Type": "json",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "modification_history",
+            "Type": "json",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "revision",
+            "Type": "char(64)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "created_at",
+            "Type": "timestamp(3)",
+            "Collation": null,
+            "Null": "NO",
+            "Default": "CURRENT_TIMESTAMP(3)",
+            "Extra": "DEFAULT_GENERATED"
+          },
+          {
+            "Field": "updated_at",
+            "Type": "timestamp(3)",
+            "Collation": null,
+            "Null": "NO",
+            "Default": "CURRENT_TIMESTAMP(3)",
+            "Extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)"
+          },
+          {
+            "Field": "archived",
+            "Type": "tinyint(1)",
+            "Collation": null,
+            "Null": "NO",
+            "Default": "0",
+            "Extra": ""
+          }
+        ],
+        "unique": [
+          {
+            "name": "PRIMARY",
+            "columns": [
+              {
+                "name": "asset_id",
+                "prefix": null,
+                "order": 1
+              }
+            ]
+          }
+        ],
+        "primary": [
+          "asset_id"
+        ],
+        "foreign": []
+      },
+      {
+        "name": "model_folders",
+        "ddl": "CREATE TABLE `model_folders` (\n  `model_category` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `folder_path` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`model_category`,`folder_path`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+        "columns": [
+          {
+            "Field": "model_category",
+            "Type": "varchar(16)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "folder_path",
+            "Type": "varchar(512)",
+            "Collation": "utf8mb4_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "created_at",
+            "Type": "timestamp",
+            "Collation": null,
+            "Null": "NO",
+            "Default": "CURRENT_TIMESTAMP",
+            "Extra": "DEFAULT_GENERATED"
+          }
+        ],
+        "unique": [
+          {
+            "name": "PRIMARY",
+            "columns": [
+              {
+                "name": "model_category",
+                "prefix": null,
+                "order": 1
+              },
+              {
+                "name": "folder_path",
+                "prefix": null,
+                "order": 2
+              }
+            ]
+          }
+        ],
+        "primary": [
+          "model_category",
+          "folder_path"
+        ],
+        "foreign": []
+      }
+    ]
+  },
+  "mariadb": {
+    "version": 4,
+    "migrations": [],
+    "tables": [
+      {
+        "name": "assets",
+        "ddl": "CREATE TABLE `assets` (\n  `id` int(11) NOT NULL AUTO_INCREMENT,\n  `asset_id` varchar(45) NOT NULL,\n  `width` int(11) NOT NULL,\n  `height` int(11) NOT NULL,\n  `focal_point_x` double NOT NULL,\n  `focal_point_y` double NOT NULL,\n  `scope` double NOT NULL,\n  `filename` varchar(45) NOT NULL,\n  `public_url` varchar(255) NOT NULL,\n  `asset_type` varchar(45) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `asset_id_UNIQUE` (`asset_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci",
+        "columns": [
+          {
+            "Field": "id",
+            "Type": "int(11)",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": "auto_increment"
+          },
+          {
+            "Field": "asset_id",
+            "Type": "varchar(45)",
+            "Collation": "utf8mb4_unicode_520_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "width",
+            "Type": "int(11)",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "height",
+            "Type": "int(11)",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "focal_point_x",
+            "Type": "double",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "focal_point_y",
+            "Type": "double",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "scope",
+            "Type": "double",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "filename",
+            "Type": "varchar(45)",
+            "Collation": "utf8mb4_unicode_520_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "public_url",
+            "Type": "varchar(255)",
+            "Collation": "utf8mb4_unicode_520_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "asset_type",
+            "Type": "varchar(45)",
+            "Collation": "utf8mb4_unicode_520_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          }
+        ],
+        "unique": [
+          {
+            "name": "asset_id_UNIQUE",
+            "columns": [
+              {
+                "name": "asset_id",
+                "prefix": null,
+                "order": 1
+              }
+            ]
+          },
+          {
+            "name": "PRIMARY",
+            "columns": [
+              {
+                "name": "id",
+                "prefix": null,
+                "order": 1
+              }
+            ]
+          }
+        ],
+        "primary": [
+          "id"
+        ],
+        "foreign": []
+      },
+      {
+        "name": "component_documents",
+        "ddl": "CREATE TABLE `component_documents` (\n  `document_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `name` varchar(120) NOT NULL,\n  `folder_path` varchar(512) NOT NULL DEFAULT '',\n  `schema_version` int(10) unsigned NOT NULL,\n  `revision` int(10) unsigned NOT NULL,\n  `document_json` longtext NOT NULL CHECK (json_valid(`document_json`)),\n  PRIMARY KEY (`document_id`),\n  KEY `component_documents_folder_path` (`folder_path`(191))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+        "columns": [
+          {
+            "Field": "document_id",
+            "Type": "char(36)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "name",
+            "Type": "varchar(120)",
+            "Collation": "utf8mb4_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "folder_path",
+            "Type": "varchar(512)",
+            "Collation": "utf8mb4_bin",
+            "Null": "NO",
+            "Default": "",
+            "Extra": ""
+          },
+          {
+            "Field": "schema_version",
+            "Type": "int(10) unsigned",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "revision",
+            "Type": "int(10) unsigned",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "document_json",
+            "Type": "longtext",
+            "Collation": "utf8mb4_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          }
+        ],
+        "unique": [
+          {
+            "name": "PRIMARY",
+            "columns": [
+              {
+                "name": "document_id",
+                "prefix": null,
+                "order": 1
+              }
+            ]
+          }
+        ],
+        "primary": [
+          "document_id"
+        ],
+        "foreign": []
+      },
+      {
+        "name": "component_document_history",
+        "ddl": "CREATE TABLE `component_document_history` (\n  `history_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,\n  `document_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `revision` int(10) unsigned NOT NULL,\n  `recorded_at` timestamp NOT NULL DEFAULT current_timestamp(),\n  `action` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `description` varchar(1000) NOT NULL,\n  PRIMARY KEY (`history_id`),\n  KEY `component_document_history_document` (`document_id`,`history_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+        "columns": [
+          {
+            "Field": "history_id",
+            "Type": "bigint(20) unsigned",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": "auto_increment"
+          },
+          {
+            "Field": "document_id",
+            "Type": "char(36)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "revision",
+            "Type": "int(10) unsigned",
+            "Collation": null,
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "recorded_at",
+            "Type": "timestamp",
+            "Collation": null,
+            "Null": "NO",
+            "Default": "current_timestamp()",
+            "Extra": ""
+          },
+          {
+            "Field": "action",
+            "Type": "varchar(32)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "description",
+            "Type": "varchar(1000)",
+            "Collation": "utf8mb4_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          }
+        ],
+        "unique": [
+          {
+            "name": "PRIMARY",
+            "columns": [
+              {
+                "name": "history_id",
+                "prefix": null,
+                "order": 1
+              }
+            ]
+          }
+        ],
+        "primary": [
+          "history_id"
+        ],
+        "foreign": []
+      },
+      {
+        "name": "environment_assets",
+        "ddl": "CREATE TABLE `environment_assets` (\n  `asset_id` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `name` varchar(255) NOT NULL,\n  `version` varchar(64) NOT NULL,\n  `category` varchar(64) NOT NULL,\n  `model_category` varchar(16) NOT NULL DEFAULT 'material',\n  `folder_path` varchar(512) NOT NULL DEFAULT '',\n  `description` text DEFAULT NULL,\n  `parent_id` varchar(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,\n  `record_path` varchar(255) NOT NULL,\n  `model_path` text DEFAULT NULL,\n  `model_format` varchar(16) DEFAULT NULL,\n  `attribution_status` varchar(64) NOT NULL,\n  `creator_name` text DEFAULT NULL,\n  `creator_profile_url` text DEFAULT NULL,\n  `source_url` text DEFAULT NULL,\n  `license_name` text DEFAULT NULL,\n  `license_file` text DEFAULT NULL,\n  `credit_text` text DEFAULT NULL,\n  `modification_conditions` text DEFAULT NULL,\n  `redistribution_conditions` text DEFAULT NULL,\n  `notes` text DEFAULT NULL,\n  `sources` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`sources`)),\n  `modification_history` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`modification_history`)),\n  `revision` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `created_at` timestamp(3) NOT NULL DEFAULT current_timestamp(3),\n  `updated_at` timestamp(3) NOT NULL DEFAULT current_timestamp(3) ON UPDATE current_timestamp(3),\n  `archived` tinyint(1) NOT NULL DEFAULT 0,\n  PRIMARY KEY (`asset_id`),\n  KEY `environment_assets_category` (`category`),\n  KEY `environment_assets_attribution` (`attribution_status`),\n  KEY `environment_assets_parent` (`parent_id`),\n  KEY `environment_assets_model_category_id` (`model_category`,`asset_id`),\n  KEY `environment_assets_folder_path` (`model_category`,`folder_path`(191)),\n  KEY `environment_assets_active_category` (`archived`,`model_category`,`asset_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+        "columns": [
+          {
+            "Field": "asset_id",
+            "Type": "varchar(64)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "name",
+            "Type": "varchar(255)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "version",
+            "Type": "varchar(64)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "category",
+            "Type": "varchar(64)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "model_category",
+            "Type": "varchar(16)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": "material",
+            "Extra": ""
+          },
+          {
+            "Field": "folder_path",
+            "Type": "varchar(512)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": "",
+            "Extra": ""
+          },
+          {
+            "Field": "description",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "parent_id",
+            "Type": "varchar(64)",
+            "Collation": "ascii_bin",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "record_path",
+            "Type": "varchar(255)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "model_path",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "model_format",
+            "Type": "varchar(16)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "attribution_status",
+            "Type": "varchar(64)",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "creator_name",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "creator_profile_url",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "source_url",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "license_name",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "license_file",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "credit_text",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "modification_conditions",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "redistribution_conditions",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "notes",
+            "Type": "text",
+            "Collation": "utf8mb4_unicode_ci",
+            "Null": "YES",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "sources",
+            "Type": "longtext",
+            "Collation": "utf8mb4_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "modification_history",
+            "Type": "longtext",
+            "Collation": "utf8mb4_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "revision",
+            "Type": "char(64)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "created_at",
+            "Type": "timestamp(3)",
+            "Collation": null,
+            "Null": "NO",
+            "Default": "current_timestamp(3)",
+            "Extra": ""
+          },
+          {
+            "Field": "updated_at",
+            "Type": "timestamp(3)",
+            "Collation": null,
+            "Null": "NO",
+            "Default": "current_timestamp(3)",
+            "Extra": "on update current_timestamp(3)"
+          },
+          {
+            "Field": "archived",
+            "Type": "tinyint(1)",
+            "Collation": null,
+            "Null": "NO",
+            "Default": "0",
+            "Extra": ""
+          }
+        ],
+        "unique": [
+          {
+            "name": "PRIMARY",
+            "columns": [
+              {
+                "name": "asset_id",
+                "prefix": null,
+                "order": 1
+              }
+            ]
+          }
+        ],
+        "primary": [
+          "asset_id"
+        ],
+        "foreign": []
+      },
+      {
+        "name": "model_folders",
+        "ddl": "CREATE TABLE `model_folders` (\n  `model_category` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `folder_path` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,\n  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),\n  PRIMARY KEY (`model_category`,`folder_path`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci",
+        "columns": [
+          {
+            "Field": "model_category",
+            "Type": "varchar(16)",
+            "Collation": "ascii_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "folder_path",
+            "Type": "varchar(512)",
+            "Collation": "utf8mb4_bin",
+            "Null": "NO",
+            "Default": null,
+            "Extra": ""
+          },
+          {
+            "Field": "created_at",
+            "Type": "timestamp",
+            "Collation": null,
+            "Null": "NO",
+            "Default": "current_timestamp()",
+            "Extra": ""
+          }
+        ],
+        "unique": [
+          {
+            "name": "PRIMARY",
+            "columns": [
+              {
+                "name": "model_category",
+                "prefix": null,
+                "order": 1
+              },
+              {
+                "name": "folder_path",
+                "prefix": null,
+                "order": 2
+              }
+            ]
+          }
+        ],
+        "primary": [
+          "model_category",
+          "folder_path"
+        ],
+        "foreign": []
+      }
+    ]
+  }
+}
