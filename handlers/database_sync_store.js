@@ -105,12 +105,12 @@ export async function open_sync_database() {
   return db;
 }
 
-export async function read_manifest(db) {
+export async function read_manifest(db, selected_names = null) {
   const [names] = await db.query(
     "SELECT TABLE_NAME AS name,ENGINE AS engine,TABLE_TYPE AS type FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() ORDER BY TABLE_NAME",
   );
-  const included = names.filter((t) => !EXCLUDED_TABLES.includes(t.name));
-  if (!included.some((t) => t.name === "fracto_schema_migrations"))
+  const included = names.filter((t) => !EXCLUDED_TABLES.includes(t.name) && (!selected_names || selected_names.includes(t.name)));
+  if (!names.some((t) => t.name === "fracto_schema_migrations"))
     throw sync_error("migrations_not_installed");
   const [migrations] = await db.query(
     "SELECT version,checksum FROM fracto_schema_migrations ORDER BY version",
@@ -124,6 +124,8 @@ export async function read_manifest(db) {
   const [boundaries] = await db.query(
     "SELECT TABLE_NAME AS child,REFERENCED_TABLE_NAME AS parent FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND REFERENCED_TABLE_NAME IS NOT NULL",
   );
+  if (selected_names && boundaries.some((f) => selected_names.includes(f.child) !== selected_names.includes(f.parent)))
+    throw sync_error("transfer_requires_associated_tables");
   if (
     boundaries.some(
       (f) =>
@@ -254,7 +256,7 @@ export class DatabaseSyncSession {
     this.closed = false;
     this.committed = false;
   }
-  static async open(open = open_sync_database) {
+  static async open(open = open_sync_database, select = (manifest) => manifest) {
     const db = await open(),
       session = new DatabaseSyncSession(db);
     try {
@@ -270,12 +272,14 @@ export class DatabaseSyncSession {
         session.lock_key,
       ]);
       if (Number(lock.acquired) !== 1) throw sync_error("database_sync_busy");
-      session.manifest = await read_manifest(db);
+      const full_manifest = await read_manifest(db);
+      session.manifest = select(full_manifest);
       await db.query("SET autocommit=0");
       await db.query(
-        `LOCK TABLES ${session.manifest.tables.map((t) => `${qi(t.name)} WRITE`).join(",")}`,
+        `LOCK TABLES ${session.manifest.tables.map((t) => `${qi(t.name)} WRITE`).concat(session.manifest.tables.some((t) => t.name === "fracto_schema_migrations") ? [] : ["`fracto_schema_migrations` READ"]).join(",")}`,
       );
-      assert_compatible(session.manifest, await read_manifest(db));
+      session.selected_names = session.manifest === full_manifest ? null : session.manifest.tables.map((t) => t.name);
+      assert_compatible(session.manifest, await read_manifest(db, session.selected_names));
       session.snapshot = await session.read_snapshot();
       return session;
     } catch (error) {
@@ -377,9 +381,9 @@ export class DatabaseSyncSession {
     assert_snapshot_budget(snapshot);
     return { snapshot, conflicts, conflict_count };
   }
-  async prepare(snapshot) {
+  async prepare(snapshot, validate_only = false) {
     assert_snapshot_budget(snapshot);
-    assert_compatible(this.manifest, await read_manifest(this.db));
+    assert_compatible(this.manifest, await read_manifest(this.db, this.selected_names));
     assert_compatible(this.manifest, snapshot.manifest);
     // Native temporary indexes validate collisions using the real MySQL collations.
     for (const [index, table] of this.manifest.tables.entries()) {
@@ -421,6 +425,7 @@ export class DatabaseSyncSession {
           );
       }
     }
+    if (validate_only) return;
     await this.db.query("SET FOREIGN_KEY_CHECKS=0");
     try {
       for (const t of this.manifest.tables)
@@ -444,7 +449,7 @@ export class DatabaseSyncSession {
   }
   async commit() {
     if (!this.prepared) throw sync_error("sync_not_prepared");
-    assert_compatible(this.manifest, await read_manifest(this.db));
+    assert_compatible(this.manifest, await read_manifest(this.db, this.selected_names));
     await this.db.commit();
     this.committed = true;
     return snapshot_digest(await this.read_snapshot());

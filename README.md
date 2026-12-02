@@ -390,3 +390,46 @@ bailiwick advisory lock and reject competing active leases with HTTP 409
 `bailiwick_busy`. Other bailiwicks can run concurrently. Read-only job lookup still
 returns the active job for monitoring. A resumed checkpoint keeps its original
 input snapshot and settings. This needs no additional schema migration or backfill.
+
+## Table release bundles
+
+The admin Servers page exposes file export/import on **This server** through
+administrator-only `/table-transfer` routes. The admin proxy forwards to the
+internal-service-authenticated `/internal/table-transfer` data routes:
+
+- `GET /groups` lists standalone tables and complete associated groups.
+- `POST /export` with `{ tables: ["name", ...] }` returns a versioned JSON bundle.
+- `POST /import` with `{ bundle }` validates and previews the import.
+- Repeat with `{ bundle, apply: true, expected, replace_changed: true }` to apply
+  a reviewed preview. `expected` is returned by preview; `replace_changed` is
+  required only when existing IDs differ. Destination edits invalidate previews.
+
+Bundle rows retain their primary IDs, including composite keys. New IDs insert;
+matching unchanged IDs are skipped; changed IDs require an explicit choice to
+replace them with the authored version. Destination-only IDs are preserved.
+Use one authoring server per group and distribute its export with a feature
+release. Run matching migrations on destinations before importing.
+
+SQL foreign-key connected tables are inseparable. Explicit application groups
+also include lore categories/content, component documents/history, environment
+assets/model folders, logistic span catalogs/review samples, and orbital data
+with its content-addressed ray-cache chunks. Extend these relationships in
+`handlers/table_transfer.js` when new application links are added. User identity,
+login/bootstrap state, migration history, and the existing sync-excluded tables
+are unavailable for release export. Asset binaries are distributed separately.
+
+Preview validates native MySQL unique keys, collations and foreign keys using
+temporary tables without modifying destination rows. Apply locks the selected
+tables, rechecks the preview and commits the complete group atomically. A unique
+value under a different ID, orphaned relationship, or independently assigned IDs
+may require a complicated manual merge. The UI explicitly reports unique/FK
+failures and stops without saving; it never remaps IDs or deduplicates by name.
+Changed IDs alone cannot prove that two independently authored records represent
+the same thing, so review that warning before choosing replacement.
+
+Bundles are limited to 32 MiB. Export smaller independent groups when possible;
+oversized connected groups need a separate streaming transfer workflow. Checksums
+detect accidental modification; they are not signatures or proof of authorship.
+Schemas and migration histories must match. Run validation with
+`node --test tests/table_transfer.test.js`; set `FRACTO_DB_INTEGRATION=1` to include
+the isolated MySQL test schema, which is removed afterwards.
