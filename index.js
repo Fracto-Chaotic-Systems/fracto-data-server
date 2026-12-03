@@ -6,6 +6,7 @@ import { handle_data_request } from "./handlers/data_requests/handler.js";
 import { require_data_editor } from "@fracto/sdk/utils/PrivateEditorAuthorization.js";
 import { handle_wordnet_mappings } from "./handlers/wordnet_mappings.js";
 import express from "express";
+import { create_service_cors } from "@fracto/sdk/utils/Cors.js";
 import { create_table_transfer_router } from "./handlers/table_transfer.js";
 import { create_database_sync_router, create_sync_peer_router } from "./handlers/database_sync.js";
 import { create_environment_registry_router } from "./environment/routes.js";
@@ -97,28 +98,7 @@ export const SEPARATOR = path.sep;
 
 export const app = express();
 
-app.use((req, res, next) => {
-  const origin = req.headers.origin;
-  const ui_origin =
-    process.env.FRACTO_UI_ORIGIN ||
-    `http://localhost:${process.env.FRACTO_UI_PORT || 3006}`;
-  const credentialed =
-    origin &&
-    (origin === ui_origin || process.env.FRACTO_ALLOW_CORS_ALL === "true");
-  res.setHeader("Access-Control-Allow-Origin", credentialed ? origin : "*");
-  res.vary("Origin");
-  if (credentialed) res.setHeader("Access-Control-Allow-Credentials", "true");
-  res.setHeader(
-    "Access-Control-Allow-Methods",
-    "GET, POST, PUT, DELETE, OPTIONS",
-  ); // Specify allowed methods
-  res.setHeader(
-    "Access-Control-Allow-Headers",
-    "Content-Type, X-Requested-With",
-  );
-  if (req.method === "OPTIONS") return res.status(204).end();
-  next();
-});
+app.use(create_service_cors({allow_headers: ["Content-Type", "X-Requested-With"]}));
 
 // Automation jobs may contain thousands of shortcodes. Keep this configurable
 // for installations with larger or stricter request-size requirements.

@@ -1,5 +1,9 @@
 # fracto-data-server
 
+The entry point uses the SDK CORS middleware for valid single-origin responses
+and preflight handling. It preserves the existing configured-UI credential
+policy and the `Content-Type, X-Requested-With` request-header allowlist.
+
 Authored component persistence is in [components/README.md](components/README.md):
 bounded save/load/list APIs, strict shared document validation and atomic expected-
 revision writes. Migration 024 adds its independent document table; migration 025
