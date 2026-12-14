@@ -1,7 +1,7 @@
+import { diagnostic_path } from "@fracto/sdk/utils/DiagnosticLogs.js";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { readFile, writeFile } from "node:fs/promises";
 import { performance } from "node:perf_hooks";
 import { cpus, platform, arch } from "node:os";
 import { setTimeout as pause } from "node:timers/promises";
@@ -61,7 +61,7 @@ assert.ok(
   ),
 );
 const catalog = await load_job_catalog(maximum),
-  output = resolve(options.output || "logs/catalog_only_jobs_benchmark.json");
+  output = diagnostic_path("orbitals", options.output || "catalog_only_jobs_benchmark.json");
 const schema = `fracto_compact_bench_${randomUUID().replaceAll("-", "")}`;
 assert.match(schema, /^fracto_compact_bench_[a-f0-9]{32}$/);
 const admin = await open_orbital_database(),
@@ -518,7 +518,6 @@ try {
   await admin.end();
   report.finished_at = new Date().toISOString();
   report.peak_rss_bytes = process.resourceUsage().maxRSS * 1024;
-  await mkdir(dirname(output), { recursive: true });
   await writeFile(output, JSON.stringify(report, null, 2) + "\n");
 }
 event({

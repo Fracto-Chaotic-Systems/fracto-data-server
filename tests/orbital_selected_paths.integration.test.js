@@ -1,8 +1,8 @@
+import { diagnostic_path } from "@fracto/sdk/utils/DiagnosticLogs.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { performance } from "node:perf_hooks";
-import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { writeFile } from "node:fs/promises";
 
 test(
   "a selected 162-ray catalog family persists beyond the former upload limit and reloads without tracing",
@@ -105,7 +105,7 @@ test(
       assert.equal(state.paths.status, "cached");
       assert.equal(state.paths.cached_rays, 162);
       if (process.env.FRACTO_RAY_BENCHMARK_OUTPUT) {
-        const output = resolve(process.env.FRACTO_RAY_BENCHMARK_OUTPUT);
+        const output = diagnostic_path("orbitals", process.env.FRACTO_RAY_BENCHMARK_OUTPUT);
         const report = {
           measured_at: new Date().toISOString(),
           node: process.version,
@@ -123,7 +123,6 @@ test(
           limitations:
             "Single development-machine observation. Load includes SQL, decompression and geometry validation; browser transfer and painting are excluded. Tables are connection-local and disappear on disconnect.",
         };
-        await mkdir(dirname(output), { recursive: true });
         await writeFile(output, JSON.stringify(report, null, 2) + "\n");
         t.diagnostic(JSON.stringify(report));
       }

@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { diagnostic_path } from "@fracto/sdk/utils/DiagnosticLogs.js";
 import { performance } from "node:perf_hooks";
 import { build_orbital_trace_request } from "@fracto/sdk/orbitals/FractoOrbitalTraceRequest.js";
 import { trace_known_dynamic_rays } from "@fracto/sdk/orbitals/FractoKnownDynamicRays.js";
@@ -24,11 +23,7 @@ const flag = (name, fallback) =>
 const runs = Number(flag("--runs", "3"));
 if (!Number.isInteger(runs) || runs < 1 || runs > 10)
   throw Error("--runs must be between 1 and 10");
-const root = fileURLToPath(new URL("../../..", import.meta.url));
-const output = path.resolve(
-  root,
-  flag("--out", "benchmarks/known-orbital-rays-latest.json"),
-);
+const output = diagnostic_path("orbitals", flag("--out", "known-orbital-rays-latest.json"));
 const database = args.includes("--database");
 const median = (values) => {
   const sorted = [...values].sort((a, b) => a - b),
@@ -237,7 +232,6 @@ try {
       `${row.name}: ${row.rays} rays; trace ${cold.median_ms.toFixed(1)} ms; cached decode/validate ${serialized.median_ms.toFixed(2)} ms${database_read ? `; MySQL read/validate ${database_read.median_ms.toFixed(2)} ms` : ""}`,
     );
   }
-  await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, JSON.stringify(report, null, 2) + "\n");
   console.log(`Benchmark report: ${output}`);
 } finally {

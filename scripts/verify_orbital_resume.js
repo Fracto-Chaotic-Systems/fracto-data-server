@@ -1,3 +1,4 @@
+import { diagnostic_path } from "@fracto/sdk/utils/DiagnosticLogs.js";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { fork } from "node:child_process";
@@ -417,7 +418,7 @@ try {
     storage: "disposable schema",
   };
   await writeFile(
-    new URL("../../../logs/orbital_resume_verification.json", import.meta.url),
+    diagnostic_path("orbitals", "orbital_resume_verification.json"),
     JSON.stringify(report, null, 2) + "\n",
   );
   console.log(JSON.stringify(report, null, 2));

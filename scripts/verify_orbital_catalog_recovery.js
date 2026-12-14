@@ -1,6 +1,7 @@
+import { diagnostic_path } from "@fracto/sdk/utils/DiagnosticLogs.js";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
 import { setTimeout as pause } from "node:timers/promises";
 import { WorkerTaskPool } from "../handlers/worker_task_pool.js";
@@ -207,12 +208,8 @@ try {
   }
   await admin.end();
 }
-await mkdir(new URL("../../../logs", import.meta.url), { recursive: true });
 await writeFile(
-  new URL(
-    "../../../logs/orbital_catalog_recovery_verification.json",
-    import.meta.url,
-  ),
+  diagnostic_path("orbitals", "orbital_catalog_recovery_verification.json"),
   JSON.stringify(evidence, null, 2) + "\n",
 );
 console.log(JSON.stringify(evidence));

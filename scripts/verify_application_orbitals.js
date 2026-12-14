@@ -1,3 +1,4 @@
+import { diagnostic_path } from "@fracto/sdk/utils/DiagnosticLogs.js";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
@@ -194,7 +195,7 @@ const verify = async () => {
       })),
     };
     await writeFile(
-      new URL("../../../logs/application_orbital_verification.json", import.meta.url),
+      diagnostic_path("orbitals", "application_orbital_verification.json"),
       JSON.stringify(report, null, 2) + "\n",
     );
     console.log(JSON.stringify(report, null, 2));

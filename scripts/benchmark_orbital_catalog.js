@@ -1,7 +1,7 @@
+import { diagnostic_path } from "@fracto/sdk/utils/DiagnosticLogs.js";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { readFile, writeFile } from "node:fs/promises";
 import { performance } from "node:perf_hooks";
 import { cpus, platform, arch } from "node:os";
 import { setTimeout as pause } from "node:timers/promises";
@@ -38,7 +38,7 @@ for (let index = 0; index < args.length; index += 2) {
 const maximum = Number(options["max-denominator"] || 31);
 const grid_size = Number(options["grid-size"] || 31);
 const source_id = options["source-id"] || "65";
-const output = resolve(options.output || "logs/orbital_catalog_benchmark.json");
+const output = diagnostic_path("orbitals", options.output || "orbital_catalog_benchmark.json");
 const catalog_start = performance.now();
 const catalog = await load_job_catalog(maximum);
 const catalog_load_ms = performance.now() - catalog_start;
@@ -369,7 +369,6 @@ try {
 }
 report.finished_at = new Date().toISOString();
 report.peak_rss_bytes = process.resourceUsage().maxRSS * 1024;
-await mkdir(dirname(output), { recursive: true });
 await writeFile(output, JSON.stringify(report, null, 2) + "\n");
 event({
   phase: "complete",

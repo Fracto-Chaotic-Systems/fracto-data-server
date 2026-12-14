@@ -1,3 +1,4 @@
+import { diagnostic_path } from "@fracto/sdk/utils/DiagnosticLogs.js";
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { setTimeout as pause } from "node:timers/promises";
@@ -145,7 +146,7 @@ try {
     progress: run.progress,
   };
   await writeFile(
-    process.argv[3] || "/tmp/fracto-seed-survey-verification.json",
+    diagnostic_path("orbitals", process.argv[3] || "orbital_seed_survey_verification.json"),
     JSON.stringify(report, null, 2) + "\n",
   );
   console.log(JSON.stringify(report, null, 2));

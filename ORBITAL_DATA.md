@@ -415,7 +415,7 @@ analytic coordinate error about 1.3e-15. Each discovery used one continuing ray;
 no sibling rays or full geometry were generated. Eight of the formerly failing
 families needed 128-digit candidates, and `1/211` and `1/227` needed 256 digits.
 They confirmed at depths 156–284, below the unchanged limit. Evidence is saved
-to `logs/catalog_confirmation_full_verification.json`.
+to `logs/orbitals/catalog_confirmation_full_verification.json`.
 
 ## Selection-time paths
 
@@ -491,8 +491,8 @@ angle-to-point assignment and record any unresolved differences explicitly.
 The selected orbital then generates and persists its paths; reload verifies the
 cache and lifecycle without tracing or populating other orbitals' path caches.
 
-Evidence is `logs/catalog_only_jobs_benchmark.json`. Use `--max-denominator 255
---case unit_circle --reference none --output logs/catalog_only_full_catalog_benchmark.json`
+Evidence is `logs/orbitals/catalog_only_jobs_benchmark.json`. Use `--max-denominator 255
+--case unit_circle --reference none --output logs/orbitals/catalog_only_full_catalog_benchmark.json`
 for a separate all-412-family durability and reuse run. The optional selection
 benchmark output variable on `test/orbital_selected_paths.integration.test.js`
 records the large 162-ray upload/cache timings; see the scripts README.
@@ -524,11 +524,11 @@ all 162 assignments in 3.90 seconds versus 19.90 seconds for full-family
 discovery, with 131,823 bytes of compact output versus 57,804,521 bytes including
 paths. The period-58 case measured 0.80 versus 5.81 seconds. Shared mappings match
 in every targeted case; small families can have higher overhead with the compact
-validator. See `logs/landing_assignment_benchmark.json` for the exact profiles.
+validator. See `logs/orbitals/landing_assignment_benchmark.json` for the exact profiles.
 The separate high-accuracy unit-circle `1/163` selection test generated all 162
 paths (70,506,087-byte upload) in 36.92 seconds, saved them in 2.65 seconds, and
 loaded/decompressed/validated them from SQL in 1.97 seconds. Only connection-local
-temporary tables were written. See `logs/selected_catalog_path_benchmark.json`;
+temporary tables were written. See `logs/orbitals/selected_catalog_path_benchmark.json`;
 browser transfer and painting are excluded from these timings.
 
 `npm run data:orbital:catalog:benchmark` from the root runs the current catalog
@@ -538,7 +538,7 @@ explicit diagnostic limits. Every write uses a disposable schema. It verifies
 cold cancellation/resume without repeated families, cached execution without
 catalog tasks, persisted coverage, complete landing families, stable ranking,
 and parity with uninterrupted SDK discovery. Timings and storage measurements
-are saved to `logs/orbital_catalog_benchmark.json`; see the scripts README.
+are saved to `logs/orbitals/orbital_catalog_benchmark.json`; see the scripts README.
 
 `FRACTO_DB_INTEGRATION=1 npm run test:orbital-catalog-jobs` additionally kills a
 real coordinator process between ledger commit and publication, expires only
@@ -550,7 +550,7 @@ source in a disposable schema: cancel/resume during scanning, hard process death
 during ray tracing, concurrent resume, worker affinity, competing settings for
 one ID, concurrent distinct bailiwicks, stale-owner rejection across all write
 paths, finalization recovery, and exact discovery/ray parity. Application rows
-are read only. Evidence is saved to `logs/orbital_resume_verification.json`.
+are read only. Evidence is saved to `logs/orbitals/orbital_resume_verification.json`.
 
 `node --test tests/orbital_data.test.js tests/orbital_survey_parity.test.js`
 from the data service tests contracts and actual worker parity without MySQL.
@@ -561,7 +561,7 @@ From the root, `node scripts/verify_seed_survey_orbitals.js 65` explicitly start
 one real application run and verifies discovery → storage → HTTP retrieval
 against Seed Surveys, including complete validated ray families. Migrations
 must already be applied. It retains data and writes evidence to
-`/tmp/fracto-seed-survey-verification.json` (optional second argument).
+`logs/orbitals/orbital_seed_survey_verification.json` (optional second argument).
 An optional third argument resumes verification of an existing run UUID without
 starting another calculation. No catalog scan occurs.
 
