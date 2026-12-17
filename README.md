@@ -1,5 +1,11 @@
 # fracto-data-server
 
+This service initializes opt-in Node telemetry at its HTTP entry point and uses
+explicit SDK transport wrappers for outbound calls. Root supplies private scoped
+credentials; request/child activity records preserve originating trace context.
+See the root checkout's `docs/server-telemetry.md` for enablement, retained error
+queries and coverage limits. Application response bodies are unchanged.
+
 The entry point uses the SDK CORS middleware for valid single-origin responses
 and preflight handling. It preserves the existing configured-UI credential
 policy and the `Content-Type, X-Requested-With` request-header allowlist.

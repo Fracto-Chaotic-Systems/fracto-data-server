@@ -1,3 +1,5 @@
+import { start_service_telemetry } from "@fracto/sdk/utils/TelemetryRuntime.js";
+import { telemetry_middleware } from "@fracto/sdk/utils/TelemetryHttp.js";
 import {
   handle_world_notes,
   require_world_notes_origin,
@@ -97,6 +99,8 @@ import {
 export const SEPARATOR = path.sep;
 
 export const app = express();
+start_service_telemetry("fracto-data-server");
+app.use(telemetry_middleware);
 
 app.use(create_service_cors({allow_headers: ["Content-Type", "X-Requested-With"]}));
 
